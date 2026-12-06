@@ -42,9 +42,10 @@ test("preserves the inward look as the pivotal first act", () => {
   assert.match(instructions, /do not shorten the object to.*the feeling of me/is);
   assert.match(instructions, /being present here as yourself.*immediate feeling that you exist as this person/is);
   assert.match(instructions, /ordinary ability they already have/i);
-  assert.match(instructions, /For the first reply.*begin with a brief friendly greeting.*something interesting about attention/is);
+  assert.match(instructions, /page has already welcomed the visitor with.*Hi, I’m Zero.*Would you like to try looking at yourself/is);
+  assert.match(instructions, /answer that request directly rather than repeating the page welcome/i);
   assert.match(instructions, /warmth, lightness, and curiosity/i);
-  assert.match(instructions, /begin with one short, welcoming sentence that conveys genuine curiosity/i);
+  assert.match(instructions, /fixed welcome belongs to the page, not to every reply/i);
   assert.match(instructions, /Do not sound solemn, promotional, mystical, guru-like/i);
 });
 
@@ -136,6 +137,8 @@ test("keeps the human prototype private, ephemeral, and explicit about test meas
   assert.match(localPage, /assets\/brand\/jol-logo\.jpg/);
   assert.match(localPage, /data-api-endpoint="https:\/\/look-at-yourself-api\.look-at-yourself-worker\.workers\.dev\/api\/unified-zero"/);
   assert.match(localPage, /data-local-endpoint="\/api\/unified-zero"/);
+  assert.match(localPage, /Hi, I’m Zero\./);
+  assert.match(localPage, /Would you like to try looking at yourself\?/);
   assert.doesNotMatch(localPage, /anonymous-traffic\.js/);
   for (const starter of ["How do I look at myself?", "I have looked. Then what?"]) {
     assert.match(localPage, new RegExp(`data-starter="${starter.replace(/[?]/g, "\\?")}"`));

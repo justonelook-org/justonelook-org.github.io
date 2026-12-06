@@ -11,6 +11,8 @@ test("the canonical unified guide uses the shared browser assets and the retired
   assert.match(lookPage, /assets\/js\/zero-guide\.js\?v=20260829-1/);
   assert.doesNotMatch(lookPage, /look-at-yourself\.(?:css|js)/);
   assert.match(lookPage, /data-(?:api|local)-endpoint="[^"]*\/api\/unified-zero"/);
+  assert.match(lookPage, /Hi, I’m Zero\./);
+  assert.match(lookPage, /Would you like to try looking at yourself\?/);
   assert.match(lookPage, /How do I look at myself\?/);
   assert.match(lookPage, /I have looked\. Then what\?/);
   assert.doesNotMatch(lookPage, /api\/look-at-yourself/);
