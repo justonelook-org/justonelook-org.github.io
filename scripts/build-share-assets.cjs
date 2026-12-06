@@ -27,15 +27,17 @@ async function main() {
   const square = svg(1080, 1080,
     text(540, 150, 83, 'JUST ONE LOOK', 'font-weight="700" letter-spacing="2"') +
     `<image href="${owl}" x="50" y="290" width="370" height="511"/>` +
-    text(715, 400, 60, 'Look at Yourself', 'fill="#151c27"') +
-    text(710, 565, 104, '~ Try It ~', 'font-weight="700" fill="#0864c9"') +
-    text(710, 735, 49, 'justonelook.org/try-it/') +
+    text(715, 390, 49, 'Would you like to try', 'fill="#151c27"') +
+    text(715, 457, 49, 'looking at yourself?', 'fill="#151c27"') +
+    text(710, 650, 104, '~ Try It ~', 'font-weight="700" fill="#0864c9"') +
+    text(710, 770, 49, 'justonelook.org/try-it/') +
     `<image href="${wave}" x="0" y="825" width="1080" height="255" preserveAspectRatio="none"/>`);
   const card = svg(1800, 1200,
     text(900, 170, 112, 'JUST ONE LOOK', 'font-weight="700" letter-spacing="4"') +
     `<image href="${owl}" x="85" y="300" width="420" height="580"/>` +
-    text(885, 450, 79, 'Look at Yourself', 'fill="#151c27"') +
-    text(880, 650, 128, '~ Try It ~', 'font-weight="700" fill="#0864c9"') +
+    text(880, 410, 65, 'Would you like to try', 'fill="#151c27"') +
+    text(880, 495, 65, 'looking at yourself?', 'fill="#151c27"') +
+    text(880, 715, 128, '~ Try It ~', 'font-weight="700" fill="#0864c9"') +
     text(880, 860, 67, 'justonelook.org/try-it/') +
     `<image href="${qr}" x="1290" y="320" width="444" height="444"/>` +
     `<image href="${wave}" x="0" y="935" width="1800" height="265" preserveAspectRatio="none"/>`);
