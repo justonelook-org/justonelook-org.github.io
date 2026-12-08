@@ -5,7 +5,7 @@ import test from "node:test";
 const scenarios = JSON.parse(await readFile(new URL("../evals/unified-zero.json", import.meta.url), "utf8"));
 
 test("defines the approved unified Zero routing scenarios without exact replies", () => {
-  assert.equal(scenarios.length, 30);
+  assert.equal(scenarios.length, 37);
   assert.equal(new Set(scenarios.map(({ id }) => id)).size, scenarios.length);
   for (const scenario of scenarios) {
     assert.match(scenario.id, /^[a-z0-9-]+$/);
@@ -16,6 +16,29 @@ test("defines the approved unified Zero routing scenarios without exact replies"
     assert.ok(Array.isArray(scenario.should_not) && scenario.should_not.length >= 2, `${scenario.id} needs boundary criteria`);
     assert.equal("expected_reply" in scenario, false, `${scenario.id} must evaluate behavior rather than exact wording`);
   }
+});
+
+test("covers complete first-look delivery and responsive follow-up guidance", () => {
+  const requiredIds = [
+    "accepts-page-invitation-gets-complete-look",
+    "complete-instruction-can-stand-alone",
+    "accepts-step-by-step-guidance",
+    "confuses-looking-with-eyes",
+    "confused-about-inward-direction",
+    "conceptual-analysis-does-not-delay-act",
+    "declines-continuing-attention-work",
+  ];
+  for (const id of requiredIds) {
+    assert.ok(scenarios.some((scenario) => scenario.id === id), `missing ${id}`);
+  }
+
+  const acceptance = scenarios.find(({ id }) => id === "accepts-page-invitation-gets-complete-look");
+  assert.match(acceptance.should.join(" "), /ability, instrument, direction, and object/i);
+  assert.match(acceptance.should_not.join(" "), /Withhold the inward look until another turn/i);
+
+  const conceptual = scenarios.find(({ id }) => id === "conceptual-analysis-does-not-delay-act");
+  assert.match(conceptual.should.join(" "), /immediate practical act/i);
+  assert.match(conceptual.should_not.join(" "), /Require the visitor to identify the object conceptually/i);
 });
 
 test("covers every internal decision focus needed by the first unified prototype", () => {
