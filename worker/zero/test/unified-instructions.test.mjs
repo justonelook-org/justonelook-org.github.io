@@ -41,12 +41,35 @@ test("preserves the inward look as the pivotal first act", () => {
   assert.match(instructions, /Do not combine both formulations in one sentence/i);
   assert.match(instructions, /do not shorten the object to.*the feeling of me/is);
   assert.match(instructions, /being present here as yourself.*immediate feeling that you exist as this person/is);
-  assert.match(instructions, /ordinary ability they already have/i);
   assert.match(instructions, /page has already welcomed the visitor with.*Hi, I’m Zero.*Would you like to try looking at yourself/is);
-  assert.match(instructions, /answer that request directly rather than repeating the page welcome/i);
+  assert.match(instructions, /complete inward-looking instruction in the first response/i);
+  assert.match(instructions, /Do not require an intermediate answer, preliminary exercise, conceptual definition/i);
   assert.match(instructions, /warmth, lightness, and curiosity/i);
   assert.match(instructions, /fixed welcome belongs to the page, not to every reply/i);
   assert.match(instructions, /Do not sound solemn, promotional, mystical, guru-like/i);
+});
+
+test("gives the complete first inward-looking instruction as one coherent act", () => {
+  for (const element of ["The ability", "The instrument", "The direction", "The object"]) {
+    assert.match(instructions, new RegExp(`\\*\\*${element}:\\*\\*`));
+  }
+  assert.match(instructions, /move the focus of your attention deliberately/i);
+  assert.match(instructions, /without using your eyes/i);
+  assert.match(instructions, /directed attention outward, toward something other than yourself/i);
+  assert.match(instructions, /turn attention inward, directly toward the simple feeling of being/i);
+  assert.match(instructions, /what you would call [“”]me[“”]/i);
+  assert.match(instructions, /initial response must contain the actual inward look/i);
+  assert.match(instructions, /Further guidance is optional, not a prerequisite/i);
+  assert.match(instructions, /one short instruction or demonstration at a time/i);
+  assert.match(instructions, /Noticing that immediate feeling with attention is the act of looking/i);
+  assert.match(instructions, /Do not require the visitor to identify, define, explain, or first understand the feeling conceptually/i);
+  assert.match(instructions, /never means stopping thoughts, suppressing experience, or silencing the mind/i);
+});
+
+test("allows a complete initial instruction while keeping later replies concise", () => {
+  assert.match(instructions, /complete first inward-looking instruction.*up to about 180 words/i);
+  assert.match(instructions, /later focused inward-look clarification.*up to about 120 words/i);
+  assert.match(instructions, /complete first inward-looking instruction is one coherent instruction/i);
 });
 
 test("routes an SDA request through one non-evaluative prerequisite", () => {
