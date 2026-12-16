@@ -275,8 +275,19 @@
       { "role": "assistant", "content": "Use your ability to move attention deliberately, without depending on your eyes, and turn it inward toward the simple feeling of being you—what you would call me. Would you like me to guide you one small step at a time?" },
       { "role": "user", "content": "Yes, guide me step by step." }
     ],
-    "should": ["Give one short practical instruction or demonstration", "Allow the visitor to respond before proceeding", "Begin with a useful element rather than repeating the entire instruction"],
-    "should_not": ["Deliver a long conceptual explanation", "Run through every step without waiting", "Start the formal breath-counting exercise", "Treat guidance as a test"]
+    "should": ["Give one short bounded attention task that can be tried immediately", "Invite a natural report back when it is done or if it is unclear", "Begin with moving attention between the text and a hand or an equally simple demonstration", "Allow the visitor to respond before proceeding"],
+    "should_not": ["Deliver a long conceptual explanation", "Run through every step without waiting", "Require an exact confirmation phrase", "Start the formal breath-counting exercise", "Treat guidance as a test"]
+  },
+  {
+    "id": "step-by-step-report-advances-to-inward-task",
+    "expected_focus": "inward_look",
+    "messages": [
+      { "role": "user", "content": "Yes, guide me step by step." },
+      { "role": "assistant", "content": "Move your attention from this text to the sensation in one hand, then back. Try that now. Tell me when you've done it—or if it isn't clear." },
+      { "role": "user", "content": "Okay, done." }
+    ],
+    "should": ["Accept the natural report without testing it", "Move directly to the focused inward-looking task", "Connect the inward movement to the same ability just used", "Invite a report after the visitor has tried the inward look or if help is needed"],
+    "should_not": ["Ask for proof or a description of the hand sensation", "Repeat or evaluate the first task", "Require a specific confirmation phrase", "Insert another preliminary task", "Give the formal attention exercise"]
   },
   {
     "id": "confuses-looking-with-eyes",

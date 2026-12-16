@@ -5,7 +5,7 @@ import test from "node:test";
 const scenarios = JSON.parse(await readFile(new URL("../evals/unified-zero.json", import.meta.url), "utf8"));
 
 test("defines the approved unified Zero routing scenarios without exact replies", () => {
-  assert.equal(scenarios.length, 37);
+  assert.equal(scenarios.length, 38);
   assert.equal(new Set(scenarios.map(({ id }) => id)).size, scenarios.length);
   for (const scenario of scenarios) {
     assert.match(scenario.id, /^[a-z0-9-]+$/);
@@ -23,6 +23,7 @@ test("covers complete first-look delivery and responsive follow-up guidance", ()
     "accepts-page-invitation-gets-complete-look",
     "complete-instruction-can-stand-alone",
     "accepts-step-by-step-guidance",
+    "step-by-step-report-advances-to-inward-task",
     "confuses-looking-with-eyes",
     "confused-about-inward-direction",
     "conceptual-analysis-does-not-delay-act",
@@ -39,6 +40,10 @@ test("covers complete first-look delivery and responsive follow-up guidance", ()
   const conceptual = scenarios.find(({ id }) => id === "conceptual-analysis-does-not-delay-act");
   assert.match(conceptual.should.join(" "), /immediate practical act/i);
   assert.match(conceptual.should_not.join(" "), /Require the visitor to identify the object conceptually/i);
+
+  const stepReport = scenarios.find(({ id }) => id === "step-by-step-report-advances-to-inward-task");
+  assert.match(stepReport.should.join(" "), /Move directly to the focused inward-looking task/i);
+  assert.match(stepReport.should_not.join(" "), /Require a specific confirmation phrase/i);
 });
 
 test("covers every internal decision focus needed by the first unified prototype", () => {
