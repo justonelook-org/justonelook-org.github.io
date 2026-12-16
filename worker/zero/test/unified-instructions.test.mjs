@@ -60,7 +60,12 @@ test("gives the complete first inward-looking instruction as one coherent act", 
   assert.match(instructions, /what you would call [“”]me[“”]/i);
   assert.match(instructions, /initial response must contain the actual inward look/i);
   assert.match(instructions, /Further guidance is optional, not a prerequisite/i);
-  assert.match(instructions, /one short instruction or demonstration at a time/i);
+  assert.match(instructions, /one short, bounded attention task at a time/i);
+  assert.match(instructions, /Tell me when you’ve done it—or if it isn’t clear/i);
+  assert.match(instructions, /conversational handoff, not a test/i);
+  assert.match(instructions, /never require exact confirmation wording/i);
+  assert.match(instructions, /one reporting point between learning the movement and applying it inward is enough/i);
+  assert.match(instructions, /Do not fragment the guidance into needless clicks or confirmations/i);
   assert.match(instructions, /Noticing that immediate feeling with attention is the act of looking/i);
   assert.match(instructions, /Do not require the visitor to identify, define, explain, or first understand the feeling conceptually/i);
   assert.match(instructions, /never means stopping thoughts, suppressing experience, or silencing the mind/i);
